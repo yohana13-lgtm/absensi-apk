@@ -1,0 +1,40 @@
+2026-04-20 17:10:23 | INFO    | Absensi backend started on port 3000
+2026-04-20 17:10:23 | INFO    | Environment: development
+2026-04-20 17:10:23 | INFO    | ML service URL: http://localhost:8000
+2026-04-20 17:10:23 | ERROR   | Database connection failed:
+2026-04-20 17:13:35 | INFO    | Absensi backend started on port 3000
+2026-04-20 17:13:35 | INFO    | Environment: development
+2026-04-20 17:13:35 | INFO    | ML service URL: http://localhost:8000
+2026-04-20 17:13:35 | ERROR   | Database connection failed:
+2026-04-21 13:58:20 | INFO    | Absensi backend started on port 3000
+2026-04-21 13:58:20 | INFO    | Environment: development
+2026-04-21 13:58:20 | INFO    | ML service URL: http://localhost:8000
+2026-04-21 13:58:21 | ERROR   | Database connection failed:
+2026-04-21 14:01:49 | INFO    | Absensi backend started on port 3000
+2026-04-21 14:01:49 | INFO    | Environment: development
+2026-04-21 14:01:49 | INFO    | ML service URL: http://localhost:8000
+2026-04-21 14:01:49 | ERROR   | Database connection failed:
+2026-04-21 14:04:27 | INFO    | Absensi backend started on port 3000
+2026-04-21 14:04:27 | INFO    | Environment: development
+2026-04-21 14:04:27 | INFO    | ML service URL: http://localhost:8000
+2026-04-21 14:04:28 | ERROR   | Database connection failed:
+2026-04-21 14:17:56 | INFO    | Absensi backend started on port 3000
+2026-04-21 14:17:56 | INFO    | Environment: development
+2026-04-21 14:17:56 | INFO    | ML service URL: http://localhost:8000
+2026-04-21 14:17:56 | ERROR   | Database connection failed:
+2026-04-21 14:27:36 | INFO    | Absensi backend started on port 3000
+2026-04-21 14:27:36 | INFO    | Environment: development
+2026-04-21 14:27:36 | INFO    | ML service URL: http://localhost:8000
+2026-04-21 14:27:36 | ERROR   | Database connection failed:
+2026-04-21 14:31:28 | INFO    | Absensi backend started on port 3000
+2026-04-21 14:31:28 | INFO    | Environment: development
+2026-04-21 14:31:28 | INFO    | ML service URL: http://localhost:8000
+2026-04-21 14:31:28 | ERROR   | Database connection failed:
+2026-04-28 11:23:11 | INFO    | Absensi backend started on port 3000
+2026-04-28 11:23:11 | INFO    | Environment: development
+2026-04-28 11:23:11 | INFO    | ML service URL: http://localhost:8000
+2026-04-28 11:23:11 | ERROR   | Database connection failed:
+2026-04-28 11:33:56 | INFO    | Absensi backend started on port 3000
+2026-04-28 11:33:56 | INFO    | Environment: development
+2026-04-28 11:33:56 | INFO    | ML service URL: http://localhost:8000
+2026-04-28 11:33:56 | ERROR   | Database connection failed:

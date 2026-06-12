@@ -1,0 +1,79 @@
+version: '3.8'
+
+services:
+  # ─── PostgreSQL with pgvector ───
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: absensi_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: absensi_db
+      POSTGRES_USER: absensi_user
+      POSTGRES_PASSWORD: absensi_secret_2024
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U absensi_user -d absensi_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ─── Python ML Service ───
+  ml-service:
+    build:
+      context: ./ml-service
+      dockerfile: Dockerfile
+    container_name: absensi_ml
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - MODEL_NAME=buffalo_l
+      - DET_SIZE=640
+      - SIMILARITY_THRESHOLD=0.8
+      - LOG_LEVEL=info
+    volumes:
+      - ml_models:/root/.insightface
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 3G
+
+  # ─── Node.js Backend ───
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: absensi_backend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=absensi_db
+      - DB_USER=absensi_user
+      - DB_PASSWORD=absensi_secret_2024
+      - ML_SERVICE_URL=http://ml-service:8000
+      - JWT_SECRET=change_this_to_a_secure_random_string
+      - FACE_THRESHOLD=0.8
+      - GPS_RADIUS_M=100
+      - OFFICE_LAT=-6.200000
+      - OFFICE_LNG=106.816666
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ml-service:
+        condition: service_started
+
+volumes:
+  pgdata:
+  ml_models:
